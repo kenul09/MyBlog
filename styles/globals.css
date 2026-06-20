@@ -1,0 +1,107 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Orange Glow Top Right */
+body::before {
+  content: '';
+  position: fixed;
+  top: -220px;
+  right: -220px;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: rgba(255, 107, 0, 0.06);
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Orange Glow Bottom Left */
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -250px;
+  left: -250px;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: rgba(251, 146, 60, 0.06);
+  filter: blur(130px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+input,
+textarea,
+select,
+button,
+a {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main,
+section {
+  width: 100%;
+}
+
+::selection {
+  background: rgba(255, 107, 0, 0.15);
+  color: #111827;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff7ed;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff6b00;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
