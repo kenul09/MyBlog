@@ -11,12 +11,12 @@ export const metadata = {
     'Explore articles about technology, design, business and science.',
 };
 
+export const revalidate = 0;
+
 async function getPosts() {
   try {
     const res = await fetch(API_URL, {
-      next: {
-        revalidate: 3600,
-      },
+      cache: 'no-store',
     });
 
     if (!res.ok) {
@@ -25,7 +25,9 @@ async function getPosts() {
       );
     }
 
-    return res.json();
+    const data = await res.json();
+
+    return Array.isArray(data) ? data : [];
   } catch (error) {
     console.error(error);
     return [];
